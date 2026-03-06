@@ -19,8 +19,8 @@ public class CreateEmployeeValidator : AbstractValidator<CreateEmployeeDto>
 
         RuleFor(x => x.Phone)
             .NotEmpty().WithMessage("Phone is required.")
-            .Matches(@"^(\+880|01)\d{9}$")
-            .WithMessage("Phone must be valid BD format (start with +880 or 01, followed by 9 digits).");
+            .Matches(@"^(\+880\d{10}|01\d{9})$")
+            .WithMessage("Phone must be valid BD format (e.g. +8801XXXXXXXXX or 01XXXXXXXXX).");
 
         RuleFor(x => x.Department)
             .NotEmpty().WithMessage("Department is required.")
@@ -67,8 +67,8 @@ public class UpdateEmployeeValidator : AbstractValidator<UpdateEmployeeDto>
 
         RuleFor(x => x.Phone)
             .NotEmpty().WithMessage("Phone is required.")
-            .Matches(@"^(\+880|01)\d{9}$")
-            .WithMessage("Phone must be valid BD format (start with +880 or 01, followed by 9 digits).");
+            .Matches(@"^(\+880\d{10}|01\d{9})$")
+            .WithMessage("Phone must be valid BD format (e.g. +8801XXXXXXXXX or 01XXXXXXXXX).");
 
         RuleFor(x => x.Department)
             .NotEmpty().WithMessage("Department is required.")

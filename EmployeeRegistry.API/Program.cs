@@ -6,6 +6,8 @@ using EmployeeRegistry.API.Auth;
 using EmployeeRegistry.API.Data;
 using EmployeeRegistry.API.Services;
 
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 var builder = WebApplication.CreateBuilder(args);
 
 // --- Services ---
